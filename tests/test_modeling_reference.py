@@ -30,11 +30,19 @@ class ModelingReferenceTests(unittest.TestCase):
                         result = compose(dict(recipe=recipe['id'], subject='a simple game asset', modeling_view=view, modeling_asset=asset, seed=42))
                         validate_request({k: v for k, v in result.items() if k not in ('preset',)}, result['model'], max_dimension=1536)
                         self.assertIn('a simple game asset', result['prompt'])
-                        self.assertIn('plain', result['prompt'])
+                        self.assertTrue('plain' in result['prompt'] or 'on light gray' in result['prompt'])
                         self.assertNotIn('Main subject:', result['prompt'])
                         self.assertEqual(result['size'], '1024x1024' if view=='sheet' or recipe['model']=='flux-pixel' else modeling_reference.ASSETS[asset]['size'])
                         self.assertEqual(result['model'], recipe['model'])
                         self.assertEqual(result['cfg_scale'], 4 if recipe['model']=='flux-pixel' else 3)
+
+    def test_pixel_character_sheet_requests_opposite_side_profiles(self):
+        result = compose(dict(recipe='pixel-character-sheet', subject='an adult courier'))
+        self.assertIn('BOTTOM RIGHT: RIGHT-FACING PROFILE', result['prompt'])
+        self.assertIn('left edge', result['prompt'])
+        self.assertIn('right edge', result['prompt'])
+        self.assertIn('no face visible', result['prompt'])
+        self.assertNotIn('lower right three-quarter', result['prompt'])
 
     def test_character_replaces_portrait_and_vehicle_replaces_inventory_composition(self):
         character = compose(dict(recipe='lowpoly-character', subject='an adult courier', modeling_view='front'))

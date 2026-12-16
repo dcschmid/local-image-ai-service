@@ -99,7 +99,11 @@ class Studio:
             for row in db.execute("SELECT id, data FROM records WHERE kind='job'").fetchall():
                 job = json.loads(row[1])
                 if job['status'] in ('queued','loading','generating'):
-                    job.update(status='failed', error='The service stopped. The job was not restarted.')
+                    archived = db.execute("SELECT 1 FROM records WHERE id=? AND kind='image'", (row[0],)).fetchone()
+                    if archived and self.file(row[0]).is_file():
+                        job.update(status='completed', image_id=row[0], error=None)
+                    else:
+                        job.update(status='failed', error='The service stopped. The job was not restarted.')
                     db.execute("UPDATE records SET data=? WHERE id=? AND kind='job'", (json.dumps(job), row[0]))
 
         # Complete committed deletions after an interrupted unlink. Image metadata is
@@ -231,6 +235,10 @@ class Studio:
                         stream.seek(-4096, os.SEEK_END)
                         head += stream.read(4096)
                 marker.append((p, size, hashlib.sha256(head).hexdigest()))
+            if model == 'flux-pixel':
+                # Earlier Studio jobs discovered the LoRA but never applied it.
+                # Their mode receipts and example cache cannot verify this pipeline.
+                marker.append(('studio-pixel-adapter', 1))
             return hashlib.sha256(json.dumps(marker).encode()).hexdigest()
         except OSError:
             return ''
@@ -377,13 +385,27 @@ class Studio:
                 request['mask_id'] = mask['id']
         return request
 
-    def submit(self, body, verification=False):
-        request = self.prepare(body,verification)
+    def submit(self, body, verification=False, identifier=None):
+        if identifier is not None and not re.fullmatch('[a-f0-9]{32}', identifier):
+            error(400, 'Invalid idempotency key.')
         with self.lock:
+            if identifier:
+                with self.db() as db:
+                    row = db.execute("SELECT data FROM records WHERE id=? AND kind='job'", (identifier,)).fetchone()
+                if row:
+                    job = json.loads(row[0])
+                    if job.get('submission') != body:
+                        error(409, 'Idempotency key already belongs to a different request.')
+                    return job
+            request = self.prepare(body,verification)
             jobs = self.listing('job')
             if sum(j['status'] in ('queued','loading','generating') for j in jobs) >= 16:
                 error(429, 'Queue is full (16 jobs).')
-            return self.put('job', dict(id=uuid.uuid4().hex, status='queued', created=time.time(), request=request, error=None, progress=None))
+            job = dict(id=identifier or uuid.uuid4().hex, status='queued', created=time.time(), request=request,
+                       error=None, progress=None)
+            if identifier:
+                job['submission'] = body
+            return self.put('job', job)
 
     def cancel(self, identifier):
         with self.lock:
@@ -481,6 +503,10 @@ class Studio:
         payload = dict(prompt=req['prompt'],negative_prompt=req.get('negative_prompt',''),width=width,height=height,seed=req['seed'],
                        batch_count=1,sample_params=sample,output_format='png',embed_image_metadata=True,
                        vae_tiling_params={'enabled':True},preview='proj',preview_interval=1)
+        if req['model'] == 'flux-pixel':
+            # --lora-model-dir discovers adapters; each native job must select one.
+            payload['lora'] = [dict(path=Path(self.backend.cfg['models']['flux-pixel']['lora']).name,
+                                    multiplier=1.0, is_high_noise=False)]
         if req['mode']=='reference':
             payload['ref_images'] = [self.encoded(req['image_id'])]
         elif req['mode'] in ('img2img','inpaint'):
@@ -604,7 +630,8 @@ class Studio:
                 self.worker=threading.Thread(target=self.run,name='studio-worker',daemon=True)
                 self.worker.start()
         if h.command=='GET':
-            if route=='/studio/api/status': return h.send_json(200,dict(ready=self.backend.available(),model=self.backend.model,error=self.backend.failure))
+            if route=='/studio/api/status': return h.send_json(200,dict(ready=self.backend.available(),model=self.backend.model,error=self.backend.failure,
+                                                                                  job_idempotency=True))
             if route=='/studio/api/catalog': return h.send_json(200,dict(models=self.catalog(),presets=presets(),samplers=SAMPLERS,recipes=recipes(),formats=formats(),examples=self.examples(),modeling=modeling_reference.options()))
             if route=='/studio/api/jobs': return h.send_json(200,self.listing('job'))
             if route=='/studio/api/templates': return h.send_json(200,self.listing('template',200))
@@ -635,7 +662,8 @@ class Studio:
                 if not isinstance(ids,list) or not 1<=len(ids)<=200: error(400,'Select 1 to 200 templates to delete.')
                 return h.send_json(200,{'deleted_ids':[self.delete_template(self.get(i,'template')['id'])['id'] for i in dict.fromkeys(ids)]})
             if route=='/studio/api/gallery/delete': return h.send_json(200,self.delete_images(body.get('ids')))
-            if route=='/studio/api/jobs': return h.send_json(202,self.submit(body))
+            if route=='/studio/api/jobs':
+                return h.send_json(202,self.submit(body, identifier=h.headers.get('Idempotency-Key')))
             if route=='/studio/api/compose': return h.send_json(200,self.prepare(body))
             match=re.fullmatch('/studio/api/jobs/([a-f0-9]{32})/cancel',route)
             if match: return h.send_json(200,self.cancel(match[1]))

@@ -1079,9 +1079,9 @@
     "steps": 20,
     "cfg_scale": 4.0,
     "sampler": "euler",
-    "prompt": "PXART4. retro RPG dialogue portrait, crisp square clusters, limited color palette. an adult airship captain with silver hair, round goggles and a navy scarf, in a three-quarter bust view on a plain muted blue background. A single head-and-shoulders portrait fills the image, leaving clear space above the hair. Keep the face expressive and clothing shapes broad. No dialogue box or lettering. Additional details: a friendly raised eyebrow, brass collar clasp, warm skin highlights.",
+    "prompt": "PXART4. 8-bit pixel art RPG dialogue portrait, chunky visible square pixels, hard-edged flat color blocks, limited 16-color palette. an adult airship captain with silver hair, round goggles and a navy scarf, in a three-quarter bust view on a plain muted blue background. A single head-and-shoulders portrait fills the image, leaving clear space above the hair. Draw the face and clothing as a low-resolution 64x64 pixel sprite enlarged with nearest-neighbor scaling. Use stair-stepped outlines and large solid pixel clusters, with only three flat shades per material. No smooth gradients, antialiasing, painted brushwork, dialogue box or lettering. Additional details: a friendly raised eyebrow, brass collar clasp, warm skin highlights.",
     "negative_prompt": "worst quality, low quality, blurry, jpeg artifacts, chromatic aberration, watermark, signature, comic panels, panel layout, split screen, collage, multiple views, reference sheet, white borders, manga, comic, storyboard, letterboxing",
-    "seconds": 48.67,
+    "seconds": 50.35,
     "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef",
     "transparent": false
   },
@@ -1555,16 +1555,80 @@
       "modeling_asset": "character"
     },
     "quality": "standard",
-    "seed": 42,
+    "seed": 123,
     "size": "1024x1024",
     "steps": 20,
     "cfg_scale": 4.0,
     "sampler": "euler",
-    "prompt": "PXART4. retro game asset, deliberate square pixel clusters, crisp silhouette, limited palette. A single square four-view concept sheet proposes one asset: an adult forest courier with short brown hair, a green jacket and brown boots. Exactly four equally sized panels in a two-by-two grid: upper left front view, upper right left-side profile, lower left back view, lower right three-quarter view. Repeat the same main shapes, colors, part count and design features in each panel. Use a neutral standing A-pose, arms slightly away from the torso, hands separated from the hips and feet apart on the same ground line. Show the entire character from head to soles. Keep clothing volumes simple and accessories clear of the body silhouette. Use one consistent scale, a plain light gray background, even light, complete silhouettes and clear margins. Keep separate panels aligned. No extra figures, captions, text, borders, arrows or measurement lines. Construction notes: neutral A-pose, a short jacket ending above the hips, simple trousers. Shared design and material colors: three main material colors: forest green cloth, brown leather and cream fabric; one small belt pouch.",
+    "prompt": "PXART4. retro game asset, deliberate square pixel clusters, crisp silhouette, limited palette. Character turnaround sprite sheet of an adult forest courier with short brown hair, a green jacket and brown boots. Exactly four full-body pixel characters in a 2x2 grid on light gray. TOP LEFT: FRONT, facing camera, both eyes visible. TOP RIGHT: BACK, facing away, no face visible. BOTTOM LEFT: LEFT-FACING PROFILE, nose points to the left edge, one eye visible. BOTTOM RIGHT: RIGHT-FACING PROFILE, nose points to the right edge, one eye visible. The bottom two characters face away from each other, in opposite directions. Keep identical clothing, hair colors and proportions in every view. Use a neutral standing A-pose, arms slightly away from the torso, hands separated from the hips and feet apart on the same ground line. Show the entire character from head to soles. Keep clothing volumes simple and accessories clear of the body silhouette. Equal scale, whole body, flat pixel shading, no text or extra views. Construction notes: neutral A-pose, a short jacket ending above the hips, simple trousers. Shared design and material colors: three main material colors: forest green cloth, brown leather and cream fabric; one small belt pouch.",
     "negative_prompt": "",
-    "seconds": 48.6,
+    "seconds": 51.15,
     "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef",
-    "transparent": false
+    "transparent": false,
+    "assembly": {
+      "user_approved": true,
+      "approved_source_sha256": "fe6b4f004a44ee81a8b14909de7ab56e42bf8dafd5b11f33a88f84c7cbed4904",
+      "source": "assets/recipe-sources/pixel-character-sheet/approved.png",
+      "method": "Original front/back and existing heads retained. Side-body silhouettes projected orthographically from one shared body guide, with the shoulder straps removed and belt pouch fixed to anatomical left hip. PXART4 reference-conditioned inpainting constrained to each immutable silhouette; no additional limbs can be painted outside it. Neutral rendering fringes removed; both side panels use a clean neutral gray background to remove the old oblique silhouettes; original head pixels retained within their foreground mask.",
+      "checks": {
+        "left_head_unchanged": true,
+        "right_head_unchanged": true,
+        "front_unchanged": true,
+        "back_unchanged": true
+      },
+      "panels": {
+        "top_left": "front",
+        "top_right": "left profile",
+        "bottom_left": "back",
+        "bottom_right": "right profile"
+      },
+      "generation_records": [
+        {
+          "view": "left",
+          "job_id": "177e08da3cb44ae59633e0b5d2c4eba1",
+          "request": {
+            "model": "flux-pixel",
+            "prompt": "PXART4. Finish the same pixel-art courier in a STRICT ORTHOGRAPHIC SIDE ELEVATION, facing LEFT. Keep the exact pose silhouette and body dimensions of the provided initialization. The camera is exactly perpendicular to his side, zero rotation toward his front or back. The chest and hips are edge-on: no visible broad front or back plane. The far shoulder, far arm, far hand, far leg and far boot are completely hidden behind the near ones. Preserve the near sleeve shoulder outline, elbow seam, cuff and hand. The collar, sleeve boundaries, trouser seam and hem have dark pixel outlines. Exactly one arm and hand hang straight down in the side view, directly below the shoulder. Exactly one straight trouser-leg silhouette and one boot silhouette are visible. Head, chest, knee and every toe point LEFT. Do not turn the torso. Retain the existing face and hair untouched. Match the reference character: dark forest-green short field jacket with a collar and patch pockets on its FRONT only, cream straight trousers, brown ankle boots, one small brown leather belt pouch. The brown leather belt pouch is on the near anatomical LEFT hip, partially occluded by the near arm. No shoulder strap. Preserve the restrained detailed pixel-art technique, original small head-to-body proportion, palette and gray background. Clean pixel clusters and black outlines. No three-quarter pose, no spread legs, no extra arms, no enlarged head, no new design, no text.",
+            "size": "512x512",
+            "steps": 20,
+            "cfg_scale": 4,
+            "sampler": "euler",
+            "seed": 135,
+            "mode": "inpaint",
+            "strength": 0.65,
+            "feather": 0,
+            "preset": "none",
+            "image_id": "82d732a9ef824ee6a6d3978e89305cda",
+            "mask_id": "ed2063b8a6f542438e128ccbf496c562",
+            "reference_image_id": "af570cecd84c4311976b35374c8da57d"
+          },
+          "seconds": 23.27,
+          "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef"
+        },
+        {
+          "view": "right",
+          "job_id": "5d61a41336ff462aa1b9cd3093cc9005",
+          "request": {
+            "model": "flux-pixel",
+            "prompt": "PXART4. Finish the same pixel-art courier in a STRICT ORTHOGRAPHIC SIDE ELEVATION, facing RIGHT. Keep the exact pose silhouette and body dimensions of the provided initialization. The camera is exactly perpendicular to his side, zero rotation toward his front or back. The chest and hips are edge-on: no visible broad front or back plane. The far shoulder, far arm, far hand, far leg and far boot are completely hidden behind the near ones. Preserve the near sleeve shoulder outline, elbow seam, cuff and hand. The collar, sleeve boundaries, trouser seam and hem have dark pixel outlines. Exactly one arm and hand hang straight down in the side view, directly below the shoulder. Exactly one straight trouser-leg silhouette and one boot silhouette are visible. Head, chest, knee and every toe point RIGHT. Do not turn the torso. Retain the existing face and hair untouched. Match the reference character: dark forest-green short field jacket with a collar and patch pockets on its FRONT only, cream straight trousers, brown ankle boots, one small brown leather belt pouch. The visible anatomical RIGHT hip has plain green fabric. The belt pouch stays on the FAR LEFT hip and is occluded by the torso; do not add a near-side pouch. No shoulder strap. Preserve the restrained detailed pixel-art technique, original small head-to-body proportion, palette and gray background. Clean pixel clusters and black outlines. No three-quarter pose, no spread legs, no extra arms, no enlarged head, no new design, no text.",
+            "size": "512x512",
+            "steps": 20,
+            "cfg_scale": 4,
+            "sampler": "euler",
+            "seed": 136,
+            "mode": "inpaint",
+            "strength": 0.65,
+            "feather": 0,
+            "preset": "none",
+            "image_id": "95c8c7351b024c4f93f3db224e682e92",
+            "mask_id": "700e36b86ed849b4b5f10743e63092f0",
+            "reference_image_id": "0e23291921444768aaff9bcfaad3f1aa"
+          },
+          "seconds": 23.53,
+          "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef"
+        }
+      ]
+    }
   },
   "pixel-kart-sheet": {
     "recipe": "pixel-kart-sheet",

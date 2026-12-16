@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build real, reproducible recipe examples without adding anything to the user's gallery."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,6 +18,17 @@ from studio_service import Studio,DATA
 
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=Path.home()/'.cache/local-image-ai-service'
+
+def restore_approved(recipe, sample, target):
+    assembly=sample.get('assembly',{})
+    if not assembly.get('user_approved'):return False
+    source=ROOT/'assets/recipe-sources'/recipe['id']/'approved.png'
+    if hashlib.sha256(source.read_bytes()).hexdigest()!=assembly['approved_source_sha256']:
+        raise ValueError('Approved example source changed: '+recipe['id'])
+    target.mkdir(parents=True,exist_ok=True)
+    with Image.open(source) as image:
+        image.save(target/(recipe['id']+'.webp'),format='WEBP',lossless=True,method=6)
+    return True
 
 def candidates(roots):
     items=[]
@@ -79,6 +91,9 @@ def main():
     pending=[]
     for recipe in recipes():
         if args.only and recipe['id'] not in args.only:continue
+        if restore_approved(recipe,manifest.get(recipe['id'],{}),target):
+            print(json.dumps(dict(event='kept-approved',recipe=recipe['id'])),flush=True)
+            continue
         required_quality=args.quality or recipe.get('example_quality')
         eligible=[item for item in items if matches(item,recipe,fingerprint=studio.fingerprint(recipe['model'])) and (not required_quality or item['request']['recipe_inputs'].get('quality','standard')==required_quality) and (item['_root']/(item['id']+'.png')).is_file()]
         if eligible:

@@ -65,6 +65,21 @@ class StudioTests(unittest.TestCase):
         job=self.studio.submit({'prompt':'tree'})
         restored=Studio(self.backend,self.work.name)
         self.assertEqual(restored.get(job['id'],'job')['status'],'failed')
+    def test_idempotent_job_and_recovery_of_durable_archive(self):
+        identifier = 'a' * 32
+        request = {'prompt': 'tree', 'seed': 42, 'size': '512x512'}
+        job = self.studio.submit(request, identifier=identifier)
+        self.assertEqual(job, self.studio.submit(request, identifier=identifier))
+        with self.assertRaises(APIError):
+            self.studio.submit({**request, 'prompt': 'river'}, identifier=identifier)
+        with self.assertRaises(APIError):
+            self.studio.submit(request, identifier='../bad')
+        self.studio.write_file(identifier, png())
+        self.studio.put('image', {'id': identifier, 'request': job['request']})
+        recovered = Studio(self.backend, self.work.name).get(identifier, 'job')
+        self.assertEqual(recovered['status'], 'completed')
+        self.assertEqual(recovered['image_id'], identifier)
+
     def test_cancellation_and_history(self):
         job=self.studio.submit({'prompt':'tree','seed':42})
         self.assertEqual(self.studio.cancel(job['id'])['status'],'cancelled')
@@ -75,6 +90,32 @@ class StudioTests(unittest.TestCase):
         for body in ({'cfg_scale':float('nan')},{'cfg_scale':10**1000},{'cfg_scale':True},{'sampler':'bad'},{'negative_prompt':'<sd_cpp_extra_args>'}):
             with self.assertRaises(APIError):validate_request({'prompt':'tree',**body},'moss')
         with self.assertRaises(APIError):validate_request({'prompt':'tree','cfg_scale':99},'anima')
+
+    def test_native_pixel_jobs_activate_only_the_configured_pixel_adapter(self):
+        for model in ('flux-pixel', 'moss'):
+            with self.subTest(model=model):
+                self.backend.cfg['models'][model] = {'lora': '/models/pixelart_lora.safetensors'}
+                self.backend.cfg['generation_timeout'] = 5
+                self.backend.stopping = threading.Event()
+                request = dict(model=model, prompt='PXART4. a courier', mode='text',
+                               size='512x512', seed=42, steps=20, cfg_scale=4, sampler='euler')
+                job = dict(id='a' * 32, request=request, status='queued')
+                self.studio.put('job', job)
+                submitted = []
+                result = {'images': []}
+                def native(backend, method, route, payload=None):
+                    if method == 'POST':
+                        submitted.append(payload)
+                        return {'id': 'native-job'}
+                    return {'status': 'completed', 'result': result}
+                with patch('studio_service.native_request', side_effect=native):
+                    self.assertEqual(self.studio.generate(job), result)
+                self.assertEqual(submitted[0]['prompt'], request['prompt'])
+                if model == 'flux-pixel':
+                    self.assertEqual(submitted[0].get('lora'), [dict(
+                        path='pixelart_lora.safetensors', multiplier=1.0, is_high_noise=False)])
+                else:
+                    self.assertNotIn('lora', submitted[0])
 
     def test_alpha_is_preserved_in_saved_png(self):
         import time

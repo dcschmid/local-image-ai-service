@@ -1,9 +1,11 @@
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from PIL import Image,ImageDraw
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from recipes import recipes,compose
@@ -11,6 +13,21 @@ spec=importlib.util.spec_from_file_location('example_builder',Path(__file__).res
 builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
 
 class ExampleTests(unittest.TestCase):
+    def test_approved_sheet_is_restored_without_pixel_changes_and_rejects_tampering(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);source=root/'assets/recipe-sources/pixel-character-sheet/approved.png'
+            source.parent.mkdir(parents=True)
+            image=Image.new('RGB',(16,16),'green');ImageDraw.Draw(image).rectangle((2,2,8,8),fill='brown');image.save(source)
+            sample=dict(assembly=dict(user_approved=True,approved_source_sha256=hashlib.sha256(source.read_bytes()).hexdigest()))
+            target=root/'public'
+            with patch.object(builder,'ROOT',root):
+                self.assertTrue(builder.restore_approved(dict(id='pixel-character-sheet'),sample,target))
+                with Image.open(target/'pixel-character-sheet.webp') as restored:
+                    self.assertEqual(restored.convert('RGB').tobytes(),image.tobytes())
+                source.write_bytes(b'changed')
+                with self.assertRaisesRegex(ValueError,'Approved example source changed'):
+                    builder.restore_approved(dict(id='pixel-character-sheet'),sample,target)
+
     def test_every_bundled_recipe_has_a_current_reproducible_nonempty_example(self):
         root=Path(__file__).resolve().parents[1]/'studio/public/recipe-examples'
         manifest=json.loads((root/'manifest.json').read_text())

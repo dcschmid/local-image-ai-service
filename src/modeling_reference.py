@@ -85,6 +85,16 @@ def compose(body, recipe, fields):
                 f'lower left back view, lower right {fourth} view. Repeat the same main shapes, colors, part count and design features in each panel. '
                 f'{ASSETS[asset]["construction"]} Use one consistent scale, a plain light gray background, even light, complete silhouettes and clear margins. '
                 'Keep separate panels aligned. No extra figures, captions, text, borders, arrows or measurement lines.')
+        if pixel and asset=='character':
+            prompt=(f'{style}. Character turnaround sprite sheet of {fields["subject"]}. '
+                    'Exactly four full-body pixel characters in a 2x2 grid on light gray. '
+                    'TOP LEFT: FRONT, facing camera, both eyes visible. '
+                    'TOP RIGHT: BACK, facing away, no face visible. '
+                    'BOTTOM LEFT: LEFT-FACING PROFILE, nose points to the left edge, one eye visible. '
+                    'BOTTOM RIGHT: RIGHT-FACING PROFILE, nose points to the right edge, one eye visible. '
+                    'The bottom two characters face away from each other, in opposite directions. '
+                    'Keep identical clothing, hair colors and proportions in every view. '
+                    f'{ASSETS[asset]["construction"]} Equal scale, whole body, flat pixel shading, no text or extra views.')
         if fields['scene']:prompt+=' Construction notes: '+fields['scene']+'.'
         if fields['details']:prompt+=' Shared design and material colors: '+fields['details']+'.'
         negative='' if pixel else 'worst quality, blurry, extra panels, cropped asset, cut off feet, text, labels, watermark, background scenery'
