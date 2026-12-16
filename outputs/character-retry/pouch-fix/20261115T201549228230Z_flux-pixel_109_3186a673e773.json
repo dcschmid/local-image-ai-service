@@ -1,0 +1,45 @@
+{
+  "id": "6dd61018f82946728a249011dd505d24",
+  "request": {
+    "prompt": "PXART4. Remove the small brown leather pouch from the visible near hip. In its place continue the existing plain dark forest-green jacket fabric and its straight dark hem. Match the adjacent green fabric, existing black contour, flat pixel shading and the existing light gray background below the hem. This side of the jacket is completely plain, with no pouch, no bag, no strap, no patch pocket and no buckle. Keep the rest of the image exactly unchanged.",
+    "model": "flux-pixel",
+    "seed": 109,
+    "size": "512x512",
+    "steps": 20,
+    "cfg_scale": 4.0,
+    "sampler": "euler",
+    "mode": "inpaint",
+    "strength": 0.9,
+    "feather": 8,
+    "preset": "none",
+    "image_id": "f4b2b2f2ddd547b089ca301784d43f8c",
+    "mask_id": "7c6f6c7d291844fbb2dfea2061dd6655"
+  },
+  "sampling": {
+    "steps": 20,
+    "cfg": 4.0,
+    "sampler": "euler",
+    "scheduler": "flux",
+    "shift": null
+  },
+  "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef",
+  "components": {
+    "diffusion": "/home/danielschmid/.local/share/local-image-ai-service/models/flux-2-klein-4b-Q4_0.gguf",
+    "llm": "/home/danielschmid/.local/share/local-image-ai-service/models/Qwen3-4B-Q4_K_M.gguf",
+    "vae": "/home/danielschmid/.local/share/local-image-ai-service/models/diffusion_pytorch_model.safetensors",
+    "lora": "/home/danielschmid/.local/share/local-image-ai-service/models/pixelart_lora.safetensors"
+  },
+  "created": 1794773746.7188263,
+  "seconds": 18.14,
+  "favorite": false,
+  "runtime": "/home/danielschmid/.local/share/local-image-ai-service/runtime/bin/sd-server",
+  "fingerprint": "1034ec9c96b9badec125a41b448cb470f2f7cdb4062dea7b3705edd4e8597848",
+  "license": "Apache-2.0",
+  "urls": {
+    "image": "/studio/api/files/6dd61018f82946728a249011dd505d24"
+  },
+  "exports": {
+    "image": "/home/danielschmid/dev/github/local-image-ai-service/outputs/character-retry/pouch-fix/20261115T201549228230Z_flux-pixel_109_3186a673e773.png",
+    "metadata": "/home/danielschmid/dev/github/local-image-ai-service/outputs/character-retry/pouch-fix/20261115T201549228230Z_flux-pixel_109_3186a673e773.json"
+  }
+}

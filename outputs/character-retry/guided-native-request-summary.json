@@ -1,0 +1,31 @@
+{
+  "prompt": "PXART4. Refine the bottom-right character as the exact same young adult courier viewed from his opposite, RIGHT side. Preserve the bottom-right figure RIGHT-FACING profile, small head size, head outline, eye shape, nose length, short brown hairstyle, slender build, jacket hem, leg length, body height, colors and pixel grid. The nose and all toes point RIGHT. Correct the asymmetric details: his one leather belt pouch belongs to his anatomical LEFT hip, on the FAR SIDE in this right-side view. The near right hip must have a plain continuous green jacket hem with no pouch. Keep the belt, short jacket, cream trousers and brown ankle boots identical to the original character. No shoulder strap. Both chest pockets are on the FRONT of the jacket, never on the back. Use the same restrained detailed pixel-art style as the reference. Do not enlarge the head or change the character. Only refine the bottom-right panel; keep the other three panels unchanged.",
+  "negative_prompt": "",
+  "width": 1024,
+  "height": 1024,
+  "seed": 107,
+  "batch_count": 1,
+  "sample_params": {
+    "sample_steps": 20,
+    "sample_method": "euler",
+    "scheduler": "flux",
+    "guidance": {
+      "txt_cfg": 4
+    }
+  },
+  "output_format": "png",
+  "embed_image_metadata": true,
+  "vae_tiling_params": {
+    "enabled": true
+  },
+  "preview": "proj",
+  "preview_interval": 1,
+  "lora": [
+    {
+      "path": "pixelart_lora.safetensors",
+      "multiplier": 1.0,
+      "is_high_noise": false
+    }
+  ],
+  "strength": 0.5
+}

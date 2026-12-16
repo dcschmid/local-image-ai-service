@@ -1,0 +1,660 @@
+{
+  "blender_version": "5.3.0",
+  "objects": [
+    {
+      "name": "Jacket_body",
+      "issues": [
+        [
+          "WARNING",
+          "no_uv",
+          "no UV map (fine for flat-color PBR, blocks texturing)"
+        ]
+      ],
+      "stats": {
+        "vertices": 32,
+        "polygons": 26,
+        "triangles": 60,
+        "boundary_edges": 0,
+        "uv_layers": 0
+      }
+    },
+    {
+      "name": "Head_jaw_skull",
+      "issues": [
+        [
+          "WARNING",
+          "no_uv",
+          "no UV map (fine for flat-color PBR, blocks texturing)"
+        ]
+      ],
+      "stats": {
+        "vertices": 40,
+        "polygons": 34,
+        "triangles": 76,
+        "boundary_edges": 0,
+        "uv_layers": 0
+      }
+    },
+    {
+      "name": "Nose",
+      "issues": [
+        [
+          "WARNING",
+          "no_uv",
+          "no UV map (fine for flat-color PBR, blocks texturing)"
+        ]
+      ],
+      "stats": {
+        "vertices": 6,
+        "polygons": 5,
+        "triangles": 8,
+        "boundary_edges": 0,
+        "uv_layers": 0
+      }
+    },
+    {
+      "name": "Hair_cap",
+      "issues": [
+        [
+          "WARNING",
+          "no_uv",
+          "no UV map (fine for flat-color PBR, blocks texturing)"
+        ]
+      ],
+      "stats": {
+        "vertices": 32,
+        "polygons": 26,
+        "triangles": 60,
+        "boundary_edges": 0,
+        "uv_layers": 0
+      }
+    },
+    {
+      "name": "Hair_back",
+      "issues": [
+        [
+          "WARNING",
+          "no_uv",
+          "no UV map (fine for flat-color PBR, blocks texturing)"
+        ]
+      ],
+      "stats": {
+        "vertices": 32,
+        "polygons": 26,
+        "triangles": 60,
+        "boundary_edges": 0,
+        "uv_layers": 0
+      }
+    },
+    {
+      "name": "Hair_fringe",
+      "issues": [
+        [
+          "WARNING",
+          "no_uv",
+          "no UV map (fine for flat-color PBR, blocks texturing)"
+        ]
+      ],
+      "stats": {
+        "vertices": 18,
+        "polygons": 11,
+        "triangles": 32,
+        "boundary_edges": 0,
+        "uv_layers": 0
+      }
+    },
+    {
+      "name": "Jacket_hem",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Trouser_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Trouser_seam_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Boot_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Sole_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Boot_cuff_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Sleeve_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Cuff_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Hand_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Thumb_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Trouser_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Trouser_seam_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Boot_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Sole_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Boot_cuff_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Sleeve_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Cuff_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Hand_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Thumb_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Neck",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Ear_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Ear_inner_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Eye_white_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Pupil_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Eye_side_white_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Eye_side_pupil_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Eyebrow_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Ear_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Ear_inner_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Eye_white_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Pupil_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Eye_side_white_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Eye_side_pupil_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Eyebrow_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Mouth",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Lower_lip",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Sideburn_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Sideburn_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Jacket_zip",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Chest_pocket_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Pocket_panel_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Pocket_flap_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Collar_L",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Collar_R",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Pouch_left_hip",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Pouch_flap",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Pouch_clasp",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Strap_front",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Strap_back",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    },
+    {
+      "name": "Strap_shoulder",
+      "issues": [],
+      "stats": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "boundary_edges": 0,
+        "uv_layers": 1
+      }
+    }
+  ],
+  "failures": 0,
+  "triangles": 896,
+  "uv_note": "Flat-color materials; UV maps not needed."
+}

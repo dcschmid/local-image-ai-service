@@ -1,0 +1,29 @@
+{
+  "projection": "orthographic 2:1 pixel-game isometric",
+  "elevation_degrees": 30,
+  "ortho_scale": 2.12,
+  "views": {
+    "front-left": [
+      -6.0,
+      6.0,
+      5.738979816436768
+    ],
+    "front-right": [
+      6.0,
+      6.0,
+      5.738979816436768
+    ],
+    "back-left": [
+      -6.0,
+      -6.0,
+      5.738979816436768
+    ],
+    "back-right": [
+      6.0,
+      -6.0,
+      5.738979816436768
+    ]
+  },
+  "pouch": "fixed anatomical LEFT hip; no shoulder strap",
+  "same_geometry_for_all_views": true
+}

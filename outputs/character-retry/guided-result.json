@@ -1,0 +1,44 @@
+{
+  "id": "6a32fe7c97b049088fb6b9199079ec9d",
+  "request": {
+    "model": "flux-pixel",
+    "prompt": "PXART4. Refine the bottom-right character as the exact same young adult courier viewed from his opposite, RIGHT side. Preserve the bottom-right figure RIGHT-FACING profile, small head size, head outline, eye shape, nose length, short brown hairstyle, slender build, jacket hem, leg length, body height, colors and pixel grid. The nose and all toes point RIGHT. Correct the asymmetric details: his one leather belt pouch belongs to his anatomical LEFT hip, on the FAR SIDE in this right-side view. The near right hip must have a plain continuous green jacket hem with no pouch. Keep the belt, short jacket, cream trousers and brown ankle boots identical to the original character. No shoulder strap. Both chest pockets are on the FRONT of the jacket, never on the back. Use the same restrained detailed pixel-art style as the reference. Do not enlarge the head or change the character. Only refine the bottom-right panel; keep the other three panels unchanged.",
+    "size": "1024x1024",
+    "steps": 20,
+    "cfg_scale": 4,
+    "sampler": "euler",
+    "seed": 107,
+    "mode": "inpaint",
+    "strength": 0.5,
+    "feather": 0,
+    "preset": "none",
+    "image_id": "e2d0ef34a6ff4947a570e01b614d528d",
+    "mask_id": "fcf7ae1de1b94faa97b1a361a564a3c5",
+    "runtime_adapter": {
+      "path": "pixelart_lora.safetensors",
+      "multiplier": 1.0,
+      "is_high_noise": false
+    },
+    "reference_image_id": "c5fa1144267b4974a50f0530462b8a36"
+  },
+  "sampling": {
+    "steps": 20,
+    "cfg": 4,
+    "sampler": "euler",
+    "scheduler": "flux",
+    "shift": null
+  },
+  "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef",
+  "components": {
+    "diffusion": "/home/danielschmid/.local/share/local-image-ai-service/models/flux-2-klein-4b-Q4_0.gguf",
+    "llm": "/home/danielschmid/.local/share/local-image-ai-service/models/Qwen3-4B-Q4_K_M.gguf",
+    "vae": "/home/danielschmid/.local/share/local-image-ai-service/models/diffusion_pytorch_model.safetensors",
+    "lora": "/home/danielschmid/.local/share/local-image-ai-service/models/pixelart_lora.safetensors"
+  },
+  "created": 1794773678.9423995,
+  "seconds": 84.74,
+  "favorite": false,
+  "runtime": "/home/danielschmid/.local/share/local-image-ai-service/runtime/bin/sd-server",
+  "fingerprint": "1034ec9c96b9badec125a41b448cb470f2f7cdb4062dea7b3705edd4e8597848",
+  "license": "Apache-2.0"
+}

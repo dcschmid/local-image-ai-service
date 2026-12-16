@@ -1,0 +1,12 @@
+{
+  "character": "Forest courier",
+  "reference": "../reference-character/character-reference.png",
+  "axes": {"up": "+Z", "forward": "+Y", "anatomical_right": "+X"},
+  "height_m": 1.8,
+  "head_fraction": 0.25,
+  "palette": {"outline":"#182921", "green":"#24543a", "green_light":"#376e48", "green_dark":"#193c2c", "skin":"#eeb781", "skin_light":"#ffcf99", "skin_shadow":"#cb895e", "hair":"#442819", "hair_light":"#60402a", "cream":"#e9dfb4", "cream_shadow":"#c3b58b", "leather":"#78502b", "leather_light":"#a36d37", "sole":"#392b20", "eye":"#171d19", "white":"#fff1d2", "metal":"#c5a861", "background":"#deddd6"},
+  "identity": ["short swept brown hair", "blocky jaw and small projecting nose", "green hip-length jacket", "cream trousers", "brown ankle boots", "one pouch at anatomical LEFT hip", "strap over anatomical RIGHT shoulder"],
+  "views": ["front", "back", "left", "right"],
+  "reconstructed": ["back of jacket and head", "hidden side of pouch", "3D depth"],
+  "budget_triangles": 6000
+}

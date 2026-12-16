@@ -1,0 +1,44 @@
+{
+  "id": "a802e7ea0f1e4eec9ad7f90fe681b372",
+  "request": {
+    "model": "flux-pixel",
+    "prompt": "PXART4. Correct the BOTTOM RIGHT panel of this character turnaround sheet. In the bottom right panel draw the exact SAME young adult forest courier in a strict full-body RIGHT-FACING side profile: his nose, chest, knees and boots all point to the RIGHT edge of the sheet. One eye is visible. Preserve his exact small head-to-body ratio, facial features, short brown hair, dark forest-green field jacket with square patch pockets, cream trousers and brown ankle boots. Keep exactly the same full body height, thin build, limb lengths, palette, crisp detailed pixel-art technique and ground line as the other three panels. His small brown leather belt pouch stays on his anatomical left hip; viewed from the right side it is on the far side and mostly hidden by his body. It has a short belt attachment, NOT a shoulder strap. Change only the bottom-right panel. Keep the top-left front, top-right left profile and bottom-left back panels unchanged. Clean light gray background. No new character, no redesign, no text.",
+    "size": "1024x1024",
+    "steps": 20,
+    "cfg_scale": 4,
+    "sampler": "euler",
+    "seed": 104,
+    "mode": "inpaint",
+    "strength": 0.9,
+    "feather": 0,
+    "preset": "none",
+    "image_id": "f5950d8702844b73a0537177cb304914",
+    "mask_id": "df3e626d70e74a9a9ed4c5ecbbb953fd",
+    "runtime_adapter": {
+      "path": "pixelart_lora.safetensors",
+      "multiplier": 1.0,
+      "is_high_noise": false
+    },
+    "reference_image_id": "7fd1296ed41a4682acd9c89a4d123300"
+  },
+  "sampling": {
+    "steps": 20,
+    "cfg": 4,
+    "sampler": "euler",
+    "scheduler": "flux",
+    "shift": null
+  },
+  "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef",
+  "components": {
+    "diffusion": "/home/danielschmid/.local/share/local-image-ai-service/models/flux-2-klein-4b-Q4_0.gguf",
+    "llm": "/home/danielschmid/.local/share/local-image-ai-service/models/Qwen3-4B-Q4_K_M.gguf",
+    "vae": "/home/danielschmid/.local/share/local-image-ai-service/models/diffusion_pytorch_model.safetensors",
+    "lora": "/home/danielschmid/.local/share/local-image-ai-service/models/pixelart_lora.safetensors"
+  },
+  "created": 1794773510.8940318,
+  "seconds": 139.5,
+  "favorite": false,
+  "runtime": "/home/danielschmid/.local/share/local-image-ai-service/runtime/bin/sd-server",
+  "fingerprint": "d21fb89f888ff88607a937c55c1491ad35d54177f3fa23a15e538091ba0bc5f6",
+  "license": "Apache-2.0"
+}

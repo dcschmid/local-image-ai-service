@@ -1,0 +1,51 @@
+{
+  "id": "de77353f6c304193a1924e8c224995c0",
+  "request": {
+    "model": "flux-pixel",
+    "prompt": "PXART4. 8-bit pixel art RPG dialogue portrait, chunky visible square pixels, hard-edged flat color blocks, limited 16-color palette. a friendly retro robot with a square teal metal head, two amber square eyes, a small antenna and a rusty orange neck scarf, in a three-quarter bust view on a plain muted navy background. A single head-and-shoulders portrait fills the image, leaving clear space above the hair. Draw the face and clothing as a low-resolution 64x64 pixel sprite enlarged with nearest-neighbor scaling. Use stair-stepped outlines and large solid pixel clusters, with only three flat shades per material. No smooth gradients, antialiasing, painted brushwork, dialogue box or lettering. Additional details: a cheerful expression, bold simple shapes, chunky square pixel clusters.",
+    "size": "1024x1024",
+    "steps": 20,
+    "cfg_scale": 4.0,
+    "sampler": "euler",
+    "negative_prompt": "worst quality, low quality, blurry, jpeg artifacts, chromatic aberration, watermark, signature, comic panels, panel layout, split screen, collage, multiple views, reference sheet, white borders, manga, comic, storyboard, letterboxing",
+    "seed": 82,
+    "mode": "text",
+    "strength": 0.8,
+    "feather": 8,
+    "preset": "none",
+    "recipe_inputs": {
+      "recipe": "pixel-portrait",
+      "subject": "a friendly retro robot with a square teal metal head, two amber square eyes, a small antenna and a rusty orange neck scarf",
+      "scene": "in a three-quarter bust view on a plain muted navy background",
+      "details": "a cheerful expression, bold simple shapes, chunky square pixel clusters"
+    },
+    "recipe_version": 4
+  },
+  "sampling": {
+    "steps": 20,
+    "cfg": 4.0,
+    "sampler": "euler",
+    "scheduler": "flux",
+    "shift": null
+  },
+  "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef",
+  "components": {
+    "diffusion": "/home/danielschmid/.local/share/local-image-ai-service/models/flux-2-klein-4b-Q4_0.gguf",
+    "llm": "/home/danielschmid/.local/share/local-image-ai-service/models/Qwen3-4B-Q4_K_M.gguf",
+    "vae": "/home/danielschmid/.local/share/local-image-ai-service/models/diffusion_pytorch_model.safetensors",
+    "lora": "/home/danielschmid/.local/share/local-image-ai-service/models/pixelart_lora.safetensors"
+  },
+  "created": 1794769745.2230272,
+  "seconds": 60.21,
+  "favorite": false,
+  "runtime": "/home/danielschmid/.local/share/local-image-ai-service/runtime/bin/sd-server",
+  "fingerprint": "d21fb89f888ff88607a937c55c1491ad35d54177f3fa23a15e538091ba0bc5f6",
+  "license": "Apache-2.0",
+  "urls": {
+    "image": "/studio/api/files/de77353f6c304193a1924e8c224995c0"
+  },
+  "exports": {
+    "image": "/home/danielschmid/dev/github/local-image-ai-service/outputs/pixel-portraits/20261115T190919446576Z_flux-pixel_82_197309af00af.png",
+    "metadata": "/home/danielschmid/dev/github/local-image-ai-service/outputs/pixel-portraits/20261115T190919446576Z_flux-pixel_82_197309af00af.json"
+  }
+}

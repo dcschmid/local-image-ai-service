@@ -1,0 +1,116 @@
+{
+  "method": "Same front-view reference supplied through ref_images for both generations. Three panels from one sheet, right profile from second reference-conditioned generation. Nearest-neighbor layout scaling, added labels, no mirroring.",
+  "source_reference": "character-reference.png",
+  "source_runs": [
+    {
+      "id": "562fabc8ef8b4d3a809b6604a96e0591",
+      "request": {
+        "model": "flux-pixel",
+        "prompt": "PXART4. Using the character in the reference image, draw a character turnaround sheet of exactly the SAME person. Preserve the exact face, short brown hairstyle, green jacket cut, cream trousers, brown boots, shoulder strap and small brown pouch. Four equally sized full-body views in a 2 by 2 grid: top left FRONT; top right BACK; bottom left profile facing LEFT; bottom right profile facing RIGHT. Both profiles face opposite directions. Keep the same head size, body proportions, clothing details and pixel art style in all four views. Plain light gray background. No additional people, no text.",
+        "size": "1024x1024",
+        "steps": 20,
+        "cfg_scale": 4,
+        "sampler": "euler",
+        "seed": 41,
+        "mode": "reference",
+        "strength": 0.8,
+        "feather": 8,
+        "preset": "none",
+        "image_id": "66565291e9f146c4a3d591e39a17db92"
+      },
+      "sampling": {
+        "steps": 20,
+        "cfg": 4,
+        "sampler": "euler",
+        "scheduler": "flux",
+        "shift": null
+      },
+      "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef",
+      "components": {
+        "diffusion": "/home/danielschmid/.local/share/local-image-ai-service/models/flux-2-klein-4b-Q4_0.gguf",
+        "llm": "/home/danielschmid/.local/share/local-image-ai-service/models/Qwen3-4B-Q4_K_M.gguf",
+        "vae": "/home/danielschmid/.local/share/local-image-ai-service/models/diffusion_pytorch_model.safetensors",
+        "lora": "/home/danielschmid/.local/share/local-image-ai-service/models/pixelart_lora.safetensors"
+      },
+      "created": 1794770989.7122452,
+      "seconds": 122.45,
+      "favorite": false,
+      "runtime": "/home/danielschmid/.local/share/local-image-ai-service/runtime/bin/sd-server",
+      "fingerprint": "d21fb89f888ff88607a937c55c1491ad35d54177f3fa23a15e538091ba0bc5f6",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "dd2f6b42bf5d48f9adc30ae0f56c43ce",
+      "request": {
+        "model": "flux-pixel",
+        "prompt": "PXART4. Draw the exact same character from the reference image in ONE strict full-body side profile FACING RIGHT. His nose points toward the RIGHT edge of the picture. His chest, knees and toes also point RIGHT. Only one eye is visible. Preserve the exact short brown hairstyle, facial features, head-to-body proportions, green short jacket with the same pocket, cream trousers, brown boots and brown shoulder bag from the reference. Do not redesign the character. Same chunky pixel art and flat colors. Plain light gray background. One character only, complete head to soles, no sheet, no text.",
+        "size": "1024x1024",
+        "steps": 20,
+        "cfg_scale": 4,
+        "sampler": "euler",
+        "seed": 41,
+        "mode": "reference",
+        "strength": 0.8,
+        "feather": 8,
+        "preset": "none",
+        "image_id": "14c93a46772044a0b774141233dc7247"
+      },
+      "sampling": {
+        "steps": 20,
+        "cfg": 4,
+        "sampler": "euler",
+        "scheduler": "flux",
+        "shift": null
+      },
+      "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef",
+      "components": {
+        "diffusion": "/home/danielschmid/.local/share/local-image-ai-service/models/flux-2-klein-4b-Q4_0.gguf",
+        "llm": "/home/danielschmid/.local/share/local-image-ai-service/models/Qwen3-4B-Q4_K_M.gguf",
+        "vae": "/home/danielschmid/.local/share/local-image-ai-service/models/diffusion_pytorch_model.safetensors",
+        "lora": "/home/danielschmid/.local/share/local-image-ai-service/models/pixelart_lora.safetensors"
+      },
+      "created": 1794771136.1462758,
+      "seconds": 123.0,
+      "favorite": false,
+      "runtime": "/home/danielschmid/.local/share/local-image-ai-service/runtime/bin/sd-server",
+      "fingerprint": "d21fb89f888ff88607a937c55c1491ad35d54177f3fa23a15e538091ba0bc5f6",
+      "license": "Apache-2.0"
+    }
+  ],
+  "panels": [
+    {
+      "view": "front",
+      "source": "562fabc8ef8b4d3a809b6604a96e0591",
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "view": "back",
+      "source": "562fabc8ef8b4d3a809b6604a96e0591",
+      "crop": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "view": "facing-left",
+      "source": "562fabc8ef8b4d3a809b6604a96e0591",
+      "crop": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "view": "facing-right",
+      "source": "dd2f6b42bf5d48f9adc30ae0f56c43ce"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "review candidate, not a geometrically verified turnaround",
+  "image": "character-sheet-candidate.png",
+  "source": "original-sheet.png",
+  "source_sha256": "270fbdcc05aad804071f641b0da821936499882d2c60ef79a4f476541fdc136a",
+  "unchanged_panels_pixel_check": {
+    "front": true,
+    "left_profile": true,
+    "back": true
+  },
+  "right_panel": {
+    "initialization": "right-spatial-guide.png: existing side silhouette reflected as a spatial guide, not delivered as a finished mirrored view",
+    "generation": "reference-conditioned masked inpainting with the original front view and the PXART4 LoRA enabled",
+    "generation_record": "guided-result.json",
+    "native_request_summary": "guided-native-request-summary.json",
+    "manual_asymmetry_retouch": "Removed the incorrectly visible near-side pouch, continued green jacket fabric, sleeve contour and hem; right-panel pixel rectangle x259..302, y258..295. Final panel: right-retouched.png.",
+    "anatomy": "One belt pouch on anatomical left hip, not on visible right hip. No shoulder strap."
+  },
+  "service_fix": {
+    "native_pixel_adapter": "explicit lora selection in Studio native generation jobs",
+    "mode_verification": "img2img and inpaint rechecked with applied adapter",
+    "tests": {
+      "run": 120,
+      "skipped": 7,
+      "failures": 0
+    },
+    "semgrep": {
+      "rules": "p/python",
+      "findings": 0,
+      "errors": 0,
+      "scope": [
+        "src/studio_service.py",
+        "tests/test_studio.py"
+      ]
+    }
+  }
+}

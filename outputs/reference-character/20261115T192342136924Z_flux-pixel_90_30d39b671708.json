@@ -1,0 +1,58 @@
+{
+  "id": "2c5455d384634fe9aa0184c3658ecb5e",
+  "request": {
+    "model": "flux-pixel",
+    "prompt": "PXART4. retro game asset, deliberate square pixel clusters, crisp silhouette, limited palette. Character turnaround sprite sheet of an adult forest courier with short brown hair, a green jacket and brown boots. Exactly four full-body pixel characters in a 2x2 grid on light gray. TOP LEFT: FRONT, facing camera, both eyes visible. TOP RIGHT: BACK, facing away, no face visible. BOTTOM LEFT: LEFT-FACING PROFILE, nose points to the left edge, one eye visible. BOTTOM RIGHT: RIGHT-FACING PROFILE, nose points to the right edge, one eye visible. The bottom two characters face away from each other, in opposite directions. Keep identical clothing, hair colors and proportions in every view. Use a neutral standing A-pose, arms slightly away from the torso, hands separated from the hips and feet apart on the same ground line. Show the entire character from head to soles. Keep clothing volumes simple and accessories clear of the body silhouette. Equal scale, whole body, flat pixel shading, no text or extra views. Construction notes: neutral A-pose, a short jacket ending above the hips, simple trousers. Shared design and material colors: three main material colors: forest green cloth, brown leather and cream fabric; one small belt pouch.",
+    "size": "1024x1024",
+    "steps": 20,
+    "cfg_scale": 4.0,
+    "sampler": "euler",
+    "negative_prompt": "",
+    "seed": 90,
+    "mode": "img2img",
+    "strength": 0.7,
+    "feather": 8,
+    "preset": "none",
+    "image_id": "00a08e259a364d3a88e7343403f4ecf5",
+    "recipe_inputs": {
+      "recipe": "pixel-character-sheet",
+      "subject": "an adult forest courier with short brown hair, a green jacket and brown boots",
+      "scene": "neutral A-pose, a short jacket ending above the hips, simple trousers",
+      "details": "three main material colors: forest green cloth, brown leather and cream fabric; one small belt pouch",
+      "modeling_view": "sheet",
+      "modeling_asset": "character",
+      "mode": "img2img",
+      "strength": 0.7,
+      "image_id": "00a08e259a364d3a88e7343403f4ecf5"
+    },
+    "recipe_version": 4,
+    "modeling_version": 2
+  },
+  "sampling": {
+    "steps": 20,
+    "cfg": 4.0,
+    "sampler": "euler",
+    "scheduler": "flux",
+    "shift": null
+  },
+  "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef",
+  "components": {
+    "diffusion": "/home/danielschmid/.local/share/local-image-ai-service/models/flux-2-klein-4b-Q4_0.gguf",
+    "llm": "/home/danielschmid/.local/share/local-image-ai-service/models/Qwen3-4B-Q4_K_M.gguf",
+    "vae": "/home/danielschmid/.local/share/local-image-ai-service/models/diffusion_pytorch_model.safetensors",
+    "lora": "/home/danielschmid/.local/share/local-image-ai-service/models/pixelart_lora.safetensors"
+  },
+  "created": 1794770621.89291,
+  "seconds": 50.32,
+  "favorite": false,
+  "runtime": "/home/danielschmid/.local/share/local-image-ai-service/runtime/bin/sd-server",
+  "fingerprint": "d21fb89f888ff88607a937c55c1491ad35d54177f3fa23a15e538091ba0bc5f6",
+  "license": "Apache-2.0",
+  "urls": {
+    "image": "/studio/api/files/2c5455d384634fe9aa0184c3658ecb5e"
+  },
+  "exports": {
+    "image": "/home/danielschmid/dev/github/local-image-ai-service/outputs/reference-character/20261115T192342136924Z_flux-pixel_90_30d39b671708.png",
+    "metadata": "/home/danielschmid/dev/github/local-image-ai-service/outputs/reference-character/20261115T192342136924Z_flux-pixel_90_30d39b671708.json"
+  }
+}

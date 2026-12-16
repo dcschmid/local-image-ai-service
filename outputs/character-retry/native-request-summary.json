@@ -1,0 +1,31 @@
+{
+  "prompt": "PXART4. Correct the BOTTOM RIGHT panel of this character turnaround sheet. In the bottom right panel draw the exact SAME young adult forest courier in a strict full-body RIGHT-FACING side profile: his nose, chest, knees and boots all point to the RIGHT edge of the sheet. One eye is visible. Preserve his exact small head-to-body ratio, facial features, short brown hair, dark forest-green field jacket with square patch pockets, cream trousers and brown ankle boots. Keep exactly the same full body height, thin build, limb lengths, palette, crisp detailed pixel-art technique and ground line as the other three panels. His small brown leather belt pouch stays on his anatomical left hip; viewed from the right side it is on the far side and mostly hidden by his body. It has a short belt attachment, NOT a shoulder strap. Change only the bottom-right panel. Keep the top-left front, top-right left profile and bottom-left back panels unchanged. Clean light gray background. No new character, no redesign, no text.",
+  "negative_prompt": "",
+  "width": 1024,
+  "height": 1024,
+  "seed": 104,
+  "batch_count": 1,
+  "sample_params": {
+    "sample_steps": 20,
+    "sample_method": "euler",
+    "scheduler": "flux",
+    "guidance": {
+      "txt_cfg": 4
+    }
+  },
+  "output_format": "png",
+  "embed_image_metadata": true,
+  "vae_tiling_params": {
+    "enabled": true
+  },
+  "preview": "proj",
+  "preview_interval": 1,
+  "strength": 0.9,
+  "lora": [
+    {
+      "path": "pixelart_lora.safetensors",
+      "multiplier": 1.0,
+      "is_high_noise": false
+    }
+  ]
+}
